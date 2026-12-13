@@ -1,0 +1,89 @@
+.section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 24px 80px;
+  overflow: hidden;
+}
+
+.glow {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-accent-glow) 0%, rgba(255, 106, 31, 0) 70%);
+  animation: glow 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.chip {
+  position: absolute;
+  z-index: 1;
+  transition: translate 0.15s ease-out;
+}
+
+.chipInner {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-hairline);
+  color: var(--color-text-85);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(50px, 9vw, 108px);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin: 0 0 20px;
+}
+
+.subtitle {
+  font-size: clamp(17px, 2.2vw, 22px);
+  color: var(--color-text-68);
+  margin: 0 0 36px;
+  font-weight: 500;
+}
+
+.actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.scrollHint {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: bounceArrow 2s ease-in-out infinite;
+  color: var(--color-text-40);
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.scrollHint:hover {
+  color: var(--color-text-68);
+}

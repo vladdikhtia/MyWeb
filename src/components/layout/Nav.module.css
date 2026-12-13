@@ -1,0 +1,146 @@
+.pill {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  max-width: calc(100vw - 16px);
+  background: linear-gradient(180deg, rgba(30, 30, 32, 0.65), rgba(10, 10, 11, 0.72));
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--color-border-strong);
+  border-top-color: rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  padding: 6px 6px 6px 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 17px;
+  color: var(--color-text);
+  margin-right: 14px;
+  white-space: nowrap;
+}
+
+.divider {
+  width: 1px;
+  height: 20px;
+  background: var(--color-border-strong);
+  margin-right: 14px;
+  flex-shrink: 0;
+}
+
+.dividerTight {
+  width: 1px;
+  height: 20px;
+  background: var(--color-border-strong);
+  margin: 0 10px;
+  flex-shrink: 0;
+}
+
+.linksWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  z-index: 1;
+  background: var(--color-accent);
+  border-radius: 999px;
+  opacity: 0;
+  transition: left 0.35s var(--ease-out-quint), width 0.35s var(--ease-out-quint), opacity 0.2s;
+}
+
+.link {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-text-65);
+  transition: color 0.25s;
+}
+
+.linkActive {
+  color: var(--color-bg);
+}
+
+.cta {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.cta:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-bg);
+}
+
+/* Tablet: drop the logo/divider first, they're the least essential content. */
+@media (max-width: 640px) {
+  .logo,
+  .divider {
+    display: none;
+  }
+
+  .pill {
+    padding: 6px;
+  }
+}
+
+/* Small phones: shrink link/CTA padding and type size so all four links plus the CTA keep fitting on one line. */
+@media (max-width: 480px) {
+  .link {
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+
+  .cta {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .linksWrap {
+    gap: 1px;
+  }
+
+  .dividerTight {
+    margin: 0 6px;
+  }
+}
+
+/* Very small phones: squeeze further, still no wrapping or overflow. */
+@media (max-width: 380px) {
+  .link {
+    padding: 7px 7px;
+    font-size: 11.5px;
+  }
+
+  .cta {
+    padding: 7px 11px;
+    font-size: 11.5px;
+  }
+
+  .dividerTight {
+    margin: 0 4px;
+  }
+}

@@ -1,0 +1,36 @@
+:root {
+  --color-bg: #0a0a0b;
+  --color-text: #f5f3ef;
+  --color-text-45: rgba(245, 243, 239, 0.45);
+  --color-text-40: rgba(245, 243, 239, 0.4);
+  --color-text-50: rgba(245, 243, 239, 0.5);
+  --color-text-65: rgba(245, 243, 239, 0.65);
+  --color-text-68: rgba(245, 243, 239, 0.68);
+  --color-text-72: rgba(245, 243, 239, 0.72);
+  --color-text-78: rgba(245, 243, 239, 0.78);
+  --color-text-85: rgba(245, 243, 239, 0.85);
+
+  --color-accent: #ff6a1f;
+  --color-accent-hover: #ff8348;
+  --color-accent-soft: rgba(255, 106, 31, 0.1);
+  --color-accent-soft-border: rgba(255, 106, 31, 0.25);
+  --color-accent-glow: rgba(255, 106, 31, 0.16);
+
+  --color-surface: rgba(255, 255, 255, 0.05);
+  --color-surface-strong: rgba(255, 255, 255, 0.06);
+  --color-surface-faint: rgba(255, 255, 255, 0.03);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-border-soft: rgba(255, 255, 255, 0.1);
+  --color-border-hairline: rgba(255, 255, 255, 0.12);
+
+  --font-display: 'Bagel Fat One', cursive;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+
+  --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --nav-height: 90px;
+  --content-max-width: 1080px;
+}
