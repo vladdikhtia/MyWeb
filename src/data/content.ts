@@ -82,7 +82,7 @@ export const projects: Project[] = [
     type: 'iOS App · SwiftUI · Firebase',
     description:
       "A calm, privacy-first app for staying close to the people who matter. One tap sends “I'm safe” after an air-raid alert, asks your whole circle “How are you?”, or sends a quiet touch — no noisy chats, no ads, no tracking. Built in SwiftUI on a modular Clean Architecture core with a Firebase backend: anonymous auth, Firestore, Cloud Functions, and actionable push via APNs.",
-    // Not on the App Store yet — preparing for release. The card shows a "Coming soon" badge.
+    appStoreUrl: 'https://apps.apple.com/us/app/orbit-im-safe/id6846815382',
     privacyUrl: '/orbit-privacy.html',
     images: [
       { src: '/projects/orbit/05.jpg', alt: 'Orbit — circles for family, friends and couples on the home screen' },
