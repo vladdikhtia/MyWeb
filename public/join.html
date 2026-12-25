@@ -27,6 +27,7 @@
       .primary { background: #55623f; color: #fff; }
       .secondary { background: #fff; color: #201d1a; }
       .note { font-size: 14px; }
+      button { border: 0; background: none; padding: 12px; font: inherit; font-size: 15px; font-weight: 600; color: #55623f; text-decoration: underline; cursor: pointer; }
       [hidden] { display: none !important; }
     </style>
   </head>
@@ -39,6 +40,7 @@
       <a class="button secondary" id="open" href="#" data-t="open" hidden></a>
       <p class="note" data-t="after" id="after"></p>
       <p class="note" data-t="other" id="other" hidden></p>
+      <button id="ukrainian" type="button" lang="uk" hidden>Українською</button>
     </main>
     <script>
       const TEXTS = {
@@ -53,9 +55,21 @@
         es: { title: 'Te han invitado a Orbit', intro: 'Un toque y los tuyos saben que estás a salvo.', store: 'Descargar en el App Store', open: 'Abrir en Orbit',
               after: 'Tras instalarla, toca otra vez el enlace de la invitación: el código se pondrá solo.', other: 'Por ahora Orbit solo funciona en iPhone.' },
       };
-      const language = navigator.languages.map((l) => l.slice(0, 2)).map((l) => (l === 'ru' ? 'uk' : l)).find((l) => TEXTS[l]) ?? 'en';
-      document.documentElement.lang = language;
-      document.querySelectorAll('[data-t]').forEach((node) => { node.textContent = TEXTS[language][node.dataset.t]; });
+      // Ukrainian for everyone who has Ukrainian (or Russian, Belarusian) among the browser's languages or is in
+      // Ukraine, even with an English phone. Others get the browser's language; the button switches to Ukrainian.
+      const pickLanguage = (languages, timeZone) => {
+        const codes = languages.map((l) => l.slice(0, 2).toLowerCase());
+        const isUkrainian = codes.some((l) => ['uk', 'ru', 'be'].includes(l))
+          || ['Europe/Kyiv', 'Europe/Kiev', 'Europe/Uzhgorod', 'Europe/Zaporozhye', 'Europe/Simferopol'].includes(timeZone);
+        return isUkrainian ? 'uk' : codes.find((l) => TEXTS[l]) ?? 'en';
+      };
+      const show = (language) => {
+        document.documentElement.lang = language;
+        document.querySelectorAll('[data-t]').forEach((node) => { node.textContent = TEXTS[language][node.dataset.t]; });
+        document.getElementById('ukrainian').hidden = language === 'uk';
+      };
+      show(pickLanguage([...navigator.languages], Intl.DateTimeFormat().resolvedOptions().timeZone));
+      document.getElementById('ukrainian').addEventListener('click', () => show('uk'));
 
       // Only a real code is ever shown or passed on.
       const code = location.pathname.toUpperCase().match(/^\/JOIN\/(ORB-[A-Z0-9]{4})\/?$/)?.[1];
