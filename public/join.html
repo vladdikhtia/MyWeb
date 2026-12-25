@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f5ead9" />
+    <title>Запрошення в Orbit</title>
+    <meta property="og:title" content="Запрошення в коло Orbit" />
+    <meta property="og:description" content="Одне натискання — і близькі знають, що ти в безпеці." />
+    <meta property="og:type" content="website" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+        background: #f5ead9; color: #201d1a; text-align: center;
+        font-family: ui-rounded, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      main { width: 100%; max-width: 380px; }
+      h1 { font-size: 30px; line-height: 1.15; margin: 0 0 10px; }
+      p { font-size: 16px; line-height: 1.45; margin: 0 0 22px; color: #5d554c; }
+      .code {
+        background: #fff; border-radius: 24px; padding: 18px; margin-bottom: 22px;
+        font-size: 28px; font-weight: 700; letter-spacing: 2px; user-select: all; -webkit-user-select: all;
+      }
+      a.button { display: block; border-radius: 999px; padding: 18px; font-size: 17px; font-weight: 700; text-decoration: none; margin-bottom: 12px; }
+      .primary { background: #55623f; color: #fff; }
+      .secondary { background: #fff; color: #201d1a; }
+      .note { font-size: 14px; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 data-t="title"></h1>
+      <p data-t="intro"></p>
+      <div class="code" id="code" hidden></div>
+      <a class="button primary" id="store" href="https://apps.apple.com/app/id6846815382" data-t="store"></a>
+      <a class="button secondary" id="open" href="#" data-t="open" hidden></a>
+      <p class="note" data-t="after" id="after"></p>
+      <p class="note" data-t="other" id="other" hidden></p>
+    </main>
+    <script>
+      const TEXTS = {
+        uk: { title: 'Тебе запросили в Orbit', intro: 'Одне натискання — і близькі знають, що ти в безпеці.', store: 'Завантажити з App Store', open: 'Відкрити в Orbit',
+              after: 'Після встановлення натисни на посилання із запрошенням ще раз: код підставиться сам.', other: 'Orbit поки працює лише на iPhone.' },
+        en: { title: "You're invited to Orbit", intro: "One tap, and your close ones know you're safe.", store: 'Download on the App Store', open: 'Open in Orbit',
+              after: 'After installing, tap the invite link again: the code fills itself in.', other: 'Orbit works only on iPhone for now.' },
+        pl: { title: 'Masz zaproszenie do Orbit', intro: 'Jedno stuknięcie i bliscy wiedzą, że nic ci nie grozi.', store: 'Pobierz z App Store', open: 'Otwórz w Orbit',
+              after: 'Po instalacji stuknij link z zaproszeniem jeszcze raz: kod wpisze się sam.', other: 'Orbit działa na razie tylko na iPhonie.' },
+        de: { title: 'Du bist zu Orbit eingeladen', intro: 'Ein Tippen, und deine Liebsten wissen, dass du in Sicherheit bist.', store: 'Im App Store laden', open: 'In Orbit öffnen',
+              after: 'Tippe nach der Installation noch einmal auf den Einladungslink: Der Code wird automatisch eingetragen.', other: 'Orbit gibt es vorerst nur für das iPhone.' },
+        es: { title: 'Te han invitado a Orbit', intro: 'Un toque y los tuyos saben que estás a salvo.', store: 'Descargar en el App Store', open: 'Abrir en Orbit',
+              after: 'Tras instalarla, toca otra vez el enlace de la invitación: el código se pondrá solo.', other: 'Por ahora Orbit solo funciona en iPhone.' },
+      };
+      const language = navigator.languages.map((l) => l.slice(0, 2)).map((l) => (l === 'ru' ? 'uk' : l)).find((l) => TEXTS[l]) ?? 'en';
+      document.documentElement.lang = language;
+      document.querySelectorAll('[data-t]').forEach((node) => { node.textContent = TEXTS[language][node.dataset.t]; });
+
+      // Only a real code is ever shown or passed on.
+      const code = location.pathname.toUpperCase().match(/^\/JOIN\/(ORB-[A-Z0-9]{4})\/?$/)?.[1];
+      const $ = (id) => document.getElementById(id);
+      if (code) {
+        $('code').textContent = code;
+        $('code').hidden = false;
+        $('open').href = `orbit://join/${code}`;
+      }
+      const isIPhone = /iPhone|iPod/.test(navigator.userAgent);
+      $('open').hidden = !(isIPhone && code);
+      $('after').hidden = !(isIPhone && code);
+      $('other').hidden = isIPhone;
+      // With Orbit installed iOS opens the app and this page never loads, so here it's the App Store.
+      // Once per visit: coming back from the App Store shows the page instead of bouncing there again.
+      if (isIPhone && !sessionStorage.getItem('orbit.store')) {
+        sessionStorage.setItem('orbit.store', '1');
+        location.href = $('store').href;
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["H9TD9ZY99U.com.dikhtia.Orbit"],
+        "components": [{ "/": "/join/*", "comment": "Orbit invites" }]
+      }
+    ]
+  }
+}
